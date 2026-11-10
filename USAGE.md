@@ -4,3 +4,12 @@ One row per agent session. In Gemini CLI, type `/stats` before you quit and copy
 
 | Date | Tool | Input tokens | Output tokens | Credits (if no tokens) | List-price cost |
 |---|---|---|---|---|---|
+
+
+# Usage
+
+| Date | Tool | Input tokens | Output tokens | Credits (if no tokens) | List-price cost |
+|---|---|---|---|---|---|
+| 2026-11-09 | OpenAI Codex CLI | Not available | Not available | Not available | Not available |
+
+| 2026-11-09 | OpenAI Codex CLI (Slice 1 skeleton) | Not available | Not available | Not available | Not available |

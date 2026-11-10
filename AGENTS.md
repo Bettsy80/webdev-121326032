@@ -1,54 +1,119 @@
+
 # Instructions for the agent
 
-Read this file at the start of every session. Keep it short and correct; update it when the project changes.
+Read this file at the start of every session. Follow SPEC.md and preserve the existing course infrastructure.
 
 ## Project
-<!-- One or two sentences: what the app does and for whom. Link SPEC.md. -->
+
+Personal Task Manager is a Java Spring Boot web application that allows authenticated users to organize their personal tasks, categories, tags and subtasks.
+
 See `SPEC.md` for goals, non-goals and acceptance criteria.
 
 ## Commands
-<!-- How to install, run, test. Keep these exact and working. -->
-- Install: 
-- Run: 
-- Test: 
-- Coverage: 
-- MCP server: 
+
+Planned commands after the Spring Boot Maven project is created:
+
+- Install: `./mvnw dependency:resolve`
+- Run: `./mvnw spring-boot:run`
+- Test: `./mvnw test`
+- Coverage: `./mvnw verify`
+- MCP server: use the existing `mcp-server/` setup from Exercise 1; verify its start command before changing it.
+
+Do not claim a command works until it has been executed successfully.
 
 ## Conventions
-<!-- Folder layout, naming, where business rules live, how errors are returned to the client. -->
+
+- Programming language: Java.
+- Framework: Spring Boot.
+- Database: PostgreSQL.
+- Persistence: Spring Data JPA.
+- Security: Spring Security.
+- Views: Thymeleaf and Bootstrap.
+- Build system: Maven.
+- Use clear Java class names and descriptive method names.
+- Keep controllers thin.
+- Put business rules and ownership checks in services.
+- Use repositories for database operations.
+- Validate user input.
+- Never expose password hashes or credentials.
+- Store configuration in environment variables.
+- Return clear validation and authorization errors.
+- Keep implementation simple enough to explain during the project defense.
+- Preserve the existing `checks/`, `mcp-server/`, documentation and CI configuration.
 
 ## Layers
-<!-- Fill in the file or folder for each layer. -->
+
 Requests arrive two ways and both end in the same place:
 
-- HTTP route handler → service → data access → database
-- MCP tool → **the same service** → data access → database
+- HTTP controller → service → repository → PostgreSQL
+- MCP tool → **the same service** → repository → PostgreSQL
 
-A route handler reads the request and turns a result into a status code. A service holds the
-rules and knows nothing about HTTP or about MCP. Only the data layer writes SQL. An MCP tool
-that talks to the database directly is a second, unguarded way into your data: never add one.
+Planned Spring Boot structure:
+
+- Controllers: `src/main/java/.../controller/`
+- Services: `src/main/java/.../service/`
+- Repositories: `src/main/java/.../repository/`
+- Entities: `src/main/java/.../entity/`
+- Security: `src/main/java/.../config/`
+- Templates: `src/main/resources/templates/`
+- Configuration: `src/main/resources/application.properties`
+- MCP server: `mcp-server/`
+
+The exact Java package name and concrete file paths will be documented after project creation.
+
+A controller reads the request and converts results into HTTP responses.
+
+A service contains business rules, validation and ownership checks. It must not depend on HTTP or MCP.
+
+Only the repository/data access layer accesses the database.
+
+An MCP tool must never access the database directly.
 
 ## The model feature
-<!-- Provider, env var, and the call site. -->
-- The provider is named in exactly one file: 
-- The key comes from an environment variable and is never committed or logged.
-- Every call has a timeout and a deterministic fallback, so the app still works when the provider is down or rate-limited.
-- The model's output is re-checked against real data before anything is saved or shown.
-- Tests never call the provider: they pass in a fake client.
+
+- Provider: Google Gemini.
+- Modality: Text input and text output.
+- Purpose: Suggest three to five actionable subtasks for a user's task.
+- The provider configuration will be centralized in one dedicated Java configuration file.
+- The API key comes from an environment variable named `GEMINI_API_KEY`.
+- The key is never committed, printed or logged.
+- Every provider request has a timeout.
+- On timeout, rate limit or provider failure, return a deterministic, user-friendly error response without modifying task data.
+- Validate generated suggestions before displaying them.
+- Do not save generated subtasks automatically.
+- Tests must use a fake model client and must not call the real provider.
 
 ## The MCP server
-<!-- Where it lives and how it authenticates. -->
-- Lives in `mcp-server/`, grew out of Exercise 1.
-- Every tool calls a service function; none touches the data layer or the database directly.
-- It carries a user, and enforces exactly the same authorization rules as the HTTP API.
-- Adding a tool means adding a row to the table in `SPEC.md` too.
+
+- Lives in `mcp-server/` and builds on Exercise 1.
+- Exposes at least three tools described in `SPEC.md`:
+  - `list_tasks`
+  - `create_task`
+  - `update_task_status`
+- Each tool calls the same Java application service logic used by HTTP controllers through an authenticated application interface.
+- MCP tools must not access PostgreSQL or repositories directly.
+- Every request must carry a verified user identity.
+- The same ownership rules apply to HTTP and MCP requests.
+- Reject unauthorized access to other users' tasks.
+- Ask before adding, renaming or removing tools.
+- Keep the existing MCP infrastructure unless a change is explicitly approved.
 
 ## Tests and coverage
-- Every acceptance criterion in `SPEC.md` has an id like `AC-3`, and a test whose title contains that id.
-- The coverage gate runs in CI: 100% of the service layer, 80% overall.
-- A test is evidence. Changing a test so the code passes destroys the evidence.
+
+- Each acceptance criterion in `SPEC.md` has an ID such as `AC-1`.
+- Tests must include the corresponding AC ID in their names or descriptions.
+- Use JUnit 5 and Spring Boot Test.
+- Use Mockito for isolated service tests.
+- Use integration tests for database and security behavior.
+- Use JaCoCo for Java code coverage.
+- The required coverage gate is 100% for the service layer and 80% overall.
+- Do not lower coverage thresholds.
+- Do not delete or weaken tests to make checks pass.
+- CI must verify the application according to the course requirements.
+- A test is evidence of application behavior.
 
 ## Always ask before
+
 - deleting files or folders
 - editing a migration that has already run
 - installing or removing dependencies
@@ -60,6 +125,7 @@ that talks to the database directly is a second, unguarded way into your data: n
 - sending user data to a third-party model
 
 ## Never
+
 - commit secrets, passwords, API keys or an OAuth client secret
 - weaken or delete a test to make it pass
 - lower a coverage threshold or switch off a CI job to make the build green
