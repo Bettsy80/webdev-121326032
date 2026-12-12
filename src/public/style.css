@@ -1,0 +1,32 @@
+:root {
+  --ink: #172631;
+  --accent: #155943;
+  --surface: #ffffff;
+  --canvas: #f4f5ee;
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 2rem;
+  --type-emphasis: 1.25rem;
+  --touch-target: 44px;
+}
+body { background: var(--canvas); color: var(--ink); min-height: 100vh; }
+.site-header { background: var(--surface); border-bottom: 1px solid #d7ded7; }
+.brand { color: var(--ink); font-size: var(--type-emphasis); font-weight: 750; text-decoration: none; display: inline-flex; align-items: center; }
+main { min-height: 65vh; }
+h1 { font-weight: 750; letter-spacing: -.03em; }
+a { color: var(--accent); }
+.brand:focus-visible, .btn:focus-visible, .form-control:focus-visible, .form-select:focus-visible {
+  outline: 3px solid #994800;
+  outline-offset: 3px;
+}
+.panel { background: var(--surface); border: 1px solid #d7ded7; border-radius: var(--space-2); padding: clamp(var(--space-2), 4vw, var(--space-3)); }
+.narrow { max-width: 38rem; }
+.event-card { display: flex; flex-direction: column; height: 100%; }
+.event-card h2 { font-size: var(--type-emphasis); overflow-wrap: anywhere; }
+.brand, .btn, .form-control, .form-select { min-height: var(--touch-target); }
+.btn-primary { --bs-btn-bg: #155943; --bs-btn-border-color: #155943; --bs-btn-hover-bg: #104533; --bs-btn-hover-border-color: #104533; }
+.btn-link { --bs-btn-color: var(--accent); --bs-btn-hover-color: #104533; }
+.btn-outline-secondary { --bs-btn-color: #495057; }
+#status { min-height: 1.5em; margin-bottom: var(--space-1); }
+#error { color: #92252b; }
+.event-description { white-space: pre-wrap; overflow-wrap: anywhere; }

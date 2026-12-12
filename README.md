@@ -69,3 +69,63 @@ When an exercise is done, commit and push, so your work is on GitHub and CI has 
 ## Save your free quota
 
 Stop the codespace when you finish (**Code → Codespaces → … → Stop codespace**) and delete codespaces you no longer need.
+
+## Club Events development
+
+Run the project with Node.js 22 and PostgreSQL. Set `DATABASE_URL`, apply migrations with
+`npm run migrate`, and start with `npm start`. Open `http://localhost:3000` unless
+`PORT` is configured. The legacy Java starter is historical course work.
+
+In the existing Codespace, PostgreSQL runs in the `club-events-codespace-db`
+Docker container and stores `club_events` in its attached data volume. Keep the
+container and volume when stopping development. If the container is stopped,
+run `docker start club-events-codespace-db`. Check the current loopback binding
+with `docker port club-events-codespace-db 5432/tcp`. If Docker assigns a new
+host port, update the port in your local `DATABASE_URL`. Keep connection
+credentials in the git-ignored `.env` or Codespaces secrets.
+
+After `npm run migrate` and `npm start`, open **Ports** in Codespaces, find
+**3000** (app (Node)), choose **Open in Browser**, and append `/login` to the
+forwarded URL. Keep the port private.
+
+Public sign-up creates student accounts. For a development organizer, register a local account
+and have a database administrator change that account's role to `organizer`. Run
+`npm run seed -- organizer@example.test` with that account's email against the development
+database to add sample clubs, venues and events.
+
+For Google sign-in, set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `PUBLIC_BASE_URL`,
+and register the corresponding `/auth/google/callback` URL with Google. An existing user
+signs in locally first and uses **Link Google**. For optional Gemini descriptions,
+configure `GEMINI_API_KEY` and optionally `MODEL_NAME` (default `gemini-2.5-flash`).
+
+Run `npm test`. Supply `TEST_DATABASE_URL` for the PostgreSQL integration scenarios.
+Point it at a separate test database.
+The integration suite creates and drops its own uniquely named schemas inside that test
+database. The test account needs permission to create schemas. Google and Gemini tests
+use fake clients.
+
+Issue a short-lived MCP credential with an authenticated JSON `POST /api/auth/mcp-token`.
+Pass its token to the existing MCP launch command through `MCP_TOKEN`, along with
+`DATABASE_URL`. Keep the response and token private. The token expires after eight hours.
+The lecture tools continue to work without application credentials.
+
+### Deployment checklist
+
+Exercise 4 uses a Render Docker web service linked to the GitHub repository and
+a persistent Neon PostgreSQL database. Supply the Neon connection string as
+`DATABASE_URL` in Render Environment. The Docker container applies the numbered
+migrations before starting the application. Set the Render health check path to
+`/health` and set Auto-Deploy to **After CI Checks Pass**. Set
+`PUBLIC_BASE_URL` to the assigned HTTPS origin and register its
+`/auth/google/callback` URL in Google Cloud. Configure Google credentials in
+Render Environment. The Gemini key is optional and belongs in the same settings.
+
+After deployment, record the actual HTTPS origin in `course.json` and
+`READINESS.md`. Open `/health` and `/login` and run `node checks/ex4.mjs`
+from a clean checkout of the submission. The exercise script checks whether
+`.env` is present on disk, so the local development copy can flag an ignored
+`.env` file.
+Check the latest GitHub Actions run and verify that a record created before
+redeploy is still visible afterward.
+
+[Render deploys](https://render.com/docs/deploys) · [Health checks](https://render.com/docs/health-checks) · [Rollback](https://render.com/docs/rollbacks)

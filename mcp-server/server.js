@@ -1,6 +1,11 @@
 const readline = require('node:readline');
 const fs = require('node:fs');
 const path = require('node:path');
+require('dotenv').config({ quiet: true });
+const { projectTools, callProjectTool } = require('./club-events');
+const { mcpRuntime } = require('../src/services/mcp-runtime');
+const { AppError } = require('../src/services/rules');
+let runtime;
 
 // The lectures, read once when the server starts.
 const lectures = JSON.parse(fs.readFileSync(path.join(__dirname, 'lectures.json'), 'utf8'));
@@ -26,6 +31,7 @@ const tools = [
     description: 'List the number and title of every course lecture. Use it when asked what the course covers.',
     inputSchema: { type: 'object', properties: {} },
   },
+  ...projectTools,
 ];
 
 // Print one reply as one line of JSON on stdout.
@@ -34,7 +40,7 @@ function send(reply) {
 }
 
 // Decide what to answer. Return the reply, or null to answer nothing.
-function handle(msg) {
+async function handle(msg) {
   if (msg.method === 'initialize') {
     return {
       jsonrpc: '2.0',
@@ -66,6 +72,18 @@ function handle(msg) {
     if (name === 'list_lectures') {
       return textResult(msg.id, lectures.map((l) => l.number + '. ' + l.title).join('\n'), false);
     }
+    if (projectTools.some(tool => tool.name === name)) {
+      try {
+        if (!process.env.DATABASE_URL || !process.env.MCP_TOKEN) {
+          return textResult(msg.id, 'Configure a valid Club Events MCP token and database connection.', true);
+        }
+        runtime ??= mcpRuntime(process.env.DATABASE_URL);
+        const result = await callProjectTool(runtime.services, process.env.MCP_TOKEN, name, args);
+        return textResult(msg.id, JSON.stringify(result), false);
+      } catch (error) {
+        return textResult(msg.id, error instanceof AppError ? error.message : 'Club Events is unavailable.', true);
+      }
+    }
     // A tool we never offered: the message itself is wrong, so it is a protocol error.
     return { jsonrpc: '2.0', id: msg.id, error: { code: -32602, message: 'Unknown tool: ' + name } };
   }
@@ -78,8 +96,22 @@ function handle(msg) {
 
 const lines = readline.createInterface({ input: process.stdin });
 
-lines.on('line', (line) => {
-  console.error('got: ' + line);
-  const reply = handle(JSON.parse(line));
-  if (reply) send(reply);
+let pending = Promise.resolve();
+lines.on('line', line => {
+  pending = pending.then(async () => {
+    let message;
+    try {
+      message = JSON.parse(line);
+    } catch {
+      send({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Invalid JSON' } });
+      return;
+    }
+    try {
+      const reply = await handle(message);
+      if (reply) send(reply);
+    } catch {
+      send({ jsonrpc: '2.0', id: message?.id ?? null, error: { code: -32600, message: 'Invalid request' } });
+    }
+  });
 });
+lines.on('close', () => { pending.then(() => runtime?.close()); });
