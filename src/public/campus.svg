@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 490" fill="none">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#18377c"/><stop offset=".48" stop-color="#527bc2"/><stop offset="1" stop-color="#ffaf95"/></linearGradient>
+  <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffdf93"/><stop offset="1" stop-color="#ff826b"/></linearGradient>
+  <pattern id="windows" width="32" height="42" patternUnits="userSpaceOnUse">
+   <path fill="#192660" d="M7 5h18v29H7z"/><path fill="#ffdc91" d="M10 7h5v24h-5zm7 0h5v24h-5z"/>
+  </pattern>
+  <g id="tree"><path fill="currentColor" d="M0 0l-18 55h8l-16 40h10l-20 43h72L16 95h10L10 55h8Z"/><path stroke="currentColor" stroke-width="7" d="M0 108v46"/></g>
+  <path id="star" fill="#fff6cf" d="M0-10Q1 0 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10"/>
+  <pattern id="front" width="44" height="52" patternUnits="userSpaceOnUse">
+   <rect width="44" height="52" fill="#ffe0a8"/>
+   <path fill="#963c40" d="M0 0h6v52H0zM6 36h38v10H6z"/>
+   <path fill="#183060" d="M10 3h30v30H10z"/>
+   <path fill="#f9a477" d="M12 6h7v24h-7zm10 0h6v24h-6zm9 0h7v24h-7z"/>
+   <path fill="#fff4b7" d="M12 6h7v18h-7zm10 0h6v10h-6z"/>
+  </pattern>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h720v490H0z"/>
+ <circle cx="463" cy="195" r="150" fill="url(#sun)"/>
+ <g fill="#ffdac3"><path d="M0 163h233l-46-6h-46q-16-24-49-14-24-28-69 10H0zm720-47H552l28-5h29q20-17 41-11 33-24 70-3zM25 190h144l-37-4H60zm476-46h182l-118-5z"/></g>
+ <use href="#star" x="93" y="84"/><use href="#star" x="245" y="52"/><use href="#star" x="651" y="37"/><use href="#star" x="571" y="12"/>
+ <path stroke="#202569" stroke-linecap="round" stroke-width="4" d="M180 104q10-2 18 6 4-9 14-11m-62 22q8-2 14 5 5-8 12-8m392 51q8-3 15 5 4-9 13-10"/>
+ <path fill="#4746ac" d="M0 227l83-24 32 11 71-39 43 27 71-22 120 33 126-23 45 19 82-46 47 18v255H0z"/>
+ <path fill="#303683" d="M0 243l110-6 180 47 139-41 135-11 156-26v222H0z"/>
+ <path fill="url(#front)" d="M60 204h600v184H60z"/>
+ <path fill="#102044" d="M50 198h620v10H50z"/>
+ <path fill="#c05549" d="M168 130h384v248H168z"/>
+ <path fill="url(#front)" d="M188 151h344v217H188z"/>
+ <path fill="#ffd9ac" d="M164 130h392v14H164zM179 146h8v222h-8zm354 0h8v222h-8z"/>
+ <path fill="#192758" d="M152 121h416v10H152zM192 143h336v7H192z"/>
+ <path fill="#b34a40" d="M240 273h240v100H240z"/>
+ <path fill="#152952" d="M253 319h214v58H253z"/>
+ <path fill="url(#windows)" d="M262 332h198v42H262z"/>
+ <path fill="#ffd7a2" d="M225 310h270v10H225zm25 10h12v58h-12zm208 0h12v58h-12z"/>
+ <text x="360" y="300" fill="#fff3cd" font-size="20" letter-spacing="4" text-anchor="middle" font-family="sans-serif" font-weight="bold">РЕКТОРАТ</text>
+ <path stroke="#142550" stroke-width="3" d="M360 121V51"/>
+ <path fill="white" d="M361 51h60v12h-60z"/><path fill="#099673" d="M361 63h60v12h-60z"/><path fill="#db413e" d="M361 75h60v12h-60z"/>
+ <path fill="#f89d7d" d="M237 376h246v10H237zm-12 14h270v10H225zm-12 14h294v10H213z"/>
+ <g color="#182060"><use href="#tree" transform="translate(109 227) scale(1.2)"/><use href="#tree" x="148" y="278"/><use href="#tree" transform="translate(622 206) scale(1.5)"/></g>
+ <path fill="#192158" d="M0 333q114-1 220 43l144 54 184-70 172-31v161H0z"/>
+ <path fill="#ffac83" d="M310 408h100l115 82H192z"/>
+ <path fill="#d67574" d="M338 408h72l115 82H237z"/>
+ <path fill="#101843" d="M0 364q130-49 330 126H0zm720 0q-120-41-323 126h323z"/>
+ <g color="#101843"><use href="#tree" transform="translate(30 123) scale(2.1)"/><use href="#tree" transform="translate(699 88) scale(2.3)"/><use href="#tree" x="543" y="286"/><use href="#tree" x="175" y="290"/></g>
+</svg>
